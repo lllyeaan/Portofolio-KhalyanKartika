@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portofolio — Khalyana Kartika Dewi</title>
+  <meta name="description" content="Portofolio Khalyana Kartika Dewi — Informatics student & web-development enthusiast.">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script defer src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%25%22 height=%22100%25%22 rx=%2216%22 fill=%22%23ff2b86%22/><text x=%2250%25%22 y=%2258%25%22 font-family=%22Poppins%22 font-size=%2248%22 text-anchor=%22middle%22 fill=%22white%22>K</text></svg>">
+
+  <style>
+    :root { --pink:#ff2b86; --yellow:#ffd400; --blue:#5b7cff; --ink:#0b1220; }
+    html,body{scroll-behavior:smooth;}
+    body{font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial,sans-serif;color:#e9eefc;background:#121316;}
+    .frame{background:var(--pink);padding:28px;}
+    .card-canvas{background:#1b1e24;border-radius:28px;padding:18px;}
+
+    /* Navbar + interaksi */
+    .navbar{--bs-navbar-color:#fff;--bs-navbar-brand-color:#fff;transition:box-shadow .2s ease}
+    .navbar.with-shadow{box-shadow:0 10px 30px rgba(0,0,0,.25)}
+    .nav-pill{background:var(--yellow);color:#111;border-radius:999px;padding:.45rem .9rem;font-weight:800;box-shadow:0 6px 0 #000;text-transform:uppercase;letter-spacing:.5px;}
+    .nav-link{color:#fff!important;opacity:.9}
+    .nav-link:hover,.nav-link.active{opacity:1}
+
+    /* Tombol + efek press */
+    .btn-brand{background:var(--pink);color:#fff;border:3px solid #000;box-shadow:6px 6px 0 #000;font-weight:800;transition:transform .05s ease}
+    .btn-outline-paper{background:#fff;border:3px solid #000;font-weight:800;color:#111;transition:transform .05s ease}
+    .btn-outline-paper:hover{background:#f6f7fb;color:#111;}
+    .btn-press{transform:translateY(2px) scale(.99)}
+
+    /* Hero + gambar */
+    .hero{background:radial-gradient(1200px 400px at 80% -50%, rgba(91,124,255,.35), transparent 60%),radial-gradient(900px 380px at -10% 0%, rgba(255,43,134,.35), transparent 60%),linear-gradient(180deg,#1b1e24,#151821);border-radius:24px;position:relative;overflow:hidden;}
+    .tag-badge{display:inline-block;background:var(--yellow);padding:.35rem .7rem;border:2px solid #000;border-radius:10px;font-weight:800;color:#111;}
+    .hero-title{font-size:clamp(32px,5vw,56px);font-weight:800;line-height:1.05;color:#fff;}
+    .hero-sub{color:#f5f7ff;opacity:.95;}
+    .sticker{display:inline-block;background:var(--yellow);padding:.35rem .7rem;border:3px solid #000;border-radius:10px;font-weight:800;color:#111;box-shadow:4px 4px 0 #000;}
+    .sticker-pink{background:var(--pink);color:#fff;}
+    .shot{
+      border-radius:18px;border:3px solid #000;box-shadow:6px 6px 0 #000;
+      opacity:1; transform:none; transition:filter .25s ease;
+    }
+    .shot.is-loaded{ filter:none; }
+    .grid-illustr{background:repeating-linear-gradient(0deg, rgba(0,0,0,.08) 0 1px, transparent 1px 24px),repeating-linear-gradient(90deg, rgba(0,0,0,.08) 0 1px, transparent 1px 24px);border-radius:16px;}
+
+    .footer{color:#e9eefc;}
+
+    /* FAB back to top */
+    .fab-top{
+      position:fixed; right:18px; bottom:18px; z-index:1050;
+      border:3px solid #000; border-radius:16px; padding:.6rem .85rem;
+      background:#fff; color:#111; box-shadow:8px 8px 0 #000; font-weight:800;
+      display:none;
+    }
+    .fab-top:hover{background:#f6f7fb}
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <div class="card-canvas container-xxl px-3 px-md-4">
+      <nav class="navbar navbar-expand-lg bg-transparent sticky-top">
+        <div class="container-fluid px-0">
+          <a class="navbar-brand fw-bold" href="index.html"><span class="nav-pill">Khalyana’s Portfolio</span></a>
+          <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="nav">
+            <ul class="navbar-nav ms-auto gap-lg-3">
+                <li class="nav-item"><a class="nav-link" href="index.html" data-bs-toggle="tooltip" title="Beranda">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html" data-bs-toggle="tooltip" title="Tentang Saya">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="skills.html" data-bs-toggle="tooltip" title="Keahlian & Soft Skills">Skills</a></li>
+                <li class="nav-item"><a class="nav-link" href="experience.html" data-bs-toggle="tooltip" title="Pengalaman">Experiences</a></li>
+                <li class="nav-item"><a class="nav-link" href="projects.html" data-bs-toggle="tooltip" title="Proyek">Projects</a></li>
+                <li class="nav-item"><a class="nav-link" href="certificates.html" data-bs-toggle="tooltip" title="Sertifikat">Certificates</a></li>
+                <li class="nav-item ms-lg-2"><a class="btn btn-brand" href="assets/cv.pdf">View Resume</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+
+      <header class="hero p-4 p-md-5 mt-3">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-6">
+            <span class="tag-badge">PORTFOLIO</span>
+            <h1 class="hero-title mt-3">
+              <span class="sticker">Khalyana</span>
+              <span class="sticker sticker-pink">Kartika</span> Dewi
+            </h1>
+            <p class="hero-sub lead-2 mt-3">Informatics student • Web-development enthusiast • Team player</p>
+            <div class="d-flex gap-2 mt-3 flex-wrap">
+              <a href="projects.html" class="btn btn-outline-paper">See My Work</a>
+              <a href="about.html" class="btn btn-brand">About Me</a>
+            </div>
+            <div class="d-flex gap-2 mt-3 flex-wrap" role="group" aria-label="Social links">
+              <a class="btn btn-outline-paper" href="https://instagram.com/_dlyna" target="_blank" rel="noopener" aria-label="Instagram" data-bs-toggle="tooltip" title="Instagram">Instagram</a>
+              <a class="btn btn-outline-paper" href="https://www.linkedin.com/in/khalyana-kartika-dewi-6088522b6/" target="_blank" rel="noopener" aria-label="LinkedIn" data-bs-toggle="tooltip" title="LinkedIn">LinkedIn</a>
+              <a class="btn btn-outline-paper" href="https://github.com/lllyeaan" target="_blank" rel="noopener" aria-label="GitHub" data-bs-toggle="tooltip" title="GitHub">GitHub</a>
+            </div>
+            <div class="mt-4 small text-white-50">Stack: HTML • CSS • JavaScript</div>
+          </div>
+          <div class="col-lg-6">
+            <div class="grid-illustr p-3 p-md-4">
+              <img
+                class="img-fluid shot"
+                src="assets/foto-khalyana.png"
+                alt="Portrait of Khalyana Kartika Dewi"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x600/ffffff/000?text=Portrait+Placeholder&amp;font=Poppins';"
+              >
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <footer class="footer py-4 mt-4">
+        <div class="d-flex flex-column flex-md-row align-items-center justify-content-between">
+          <div>© <span id="y"></span> <b>Khalyana Kartika Dewi</b>. All rights reserved.</div>
+          <div class="small">❤</div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- FAB back to top -->
+  <button id="fabTop" type="button" class="fab-top" aria-label="Back to top">↑ Top</button>
+
+  <script>
+    // Tahun (asli punyamu)
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // Active nav (asli punyamu)
+    (function(){
+      const path = location.pathname.split('/').pop() || 'index.html';
+      document.querySelectorAll('.nav-link').forEach(a=>{
+        const href = a.getAttribute('href');
+        a.classList.toggle('active', href === path);
+      });
+    })();
+
+    // ===== Tambahan interaktif jQuery (tanpa menghapus yang lama) =====
+    $(function(){
+      // 1) Navbar: bayangan saat scroll + FAB tampil
+      const $nav = $('.navbar');
+      const $fab = $('#fabTop');
+      const onScroll = () => {
+        const sc = $(window).scrollTop();
+        $nav.toggleClass('with-shadow', sc > 8);
+        if(sc > 240) $fab.fadeIn(150); else $fab.fadeOut(150);
+      };
+      $(window).on('scroll', onScroll);
+      onScroll();
+
+      // 2) Back to top animasi
+      $fab.on('click', function(){
+        $('html, body').animate({scrollTop:0}, 350);
+      });
+
+      // 3) Efek press untuk semua .btn
+      $(document).on('mousedown', '.btn', function(){ $(this).addClass('btn-press'); })
+                 .on('mouseup mouseleave', '.btn', function(){ $(this).removeClass('btn-press'); });
+
+      // 4) Gambar hero: tandai loaded (support cache) + fallback sudah ada di onerror
+      const $shot = $('.shot');
+      if ($shot.length) {
+        const markLoaded = () => $shot.addClass('is-loaded');
+        if ($shot[0].complete && $shot[0].naturalWidth > 0) {
+          markLoaded();
+        } else {
+          $shot.on('load', markLoaded);
+        }
+        // Jika error terjadi sebelum onerror inline jalan (jarang), pasang fallback lagi
+        $shot.on('error', function(){
+          $(this).attr('src','https://placehold.co/800x600/ffffff/000?text=Portrait+Placeholder&font=Poppins');
+          markLoaded();
+        });
+      }
+
+      // 5) Tooltip Bootstrap via jQuery
+      $('[data-bs-toggle="tooltip"]').each(function(){
+        new bootstrap.Tooltip(this);
+      });
+    });
+  </script>
+</body>
+</html>
